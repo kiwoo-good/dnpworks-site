@@ -282,7 +282,9 @@ def split(t):
     s = t["split"]
     what = "".join(f'<div><span class="n">0{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(s["what"], 1))
     env = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in s["env"])
-    shots = "".join(shot(n, a) for n, a in zip(("inrunning-room", "inrunning-today", "inrunning-journey"), s["shots_alt"]))
+    names = ("room", "today", "result", "plan", "journey", "recap", "badges", "closet")
+    shots = "".join(shot(f"inrunning-{n}", a) for n, a in zip(names, s["shots_alt"]))
+    priv = "".join(f"<li>{e(x)}</li>" for x in s["privacy"])
     a = t["app_menu"]
     body = f"""<main>
 <div class="sub-head feature"><div class="wrap">
@@ -293,6 +295,8 @@ def split(t):
 <section id="what"><div class="wrap two"><h2>{e(s['what_h'])}</h2><div class="values stack">{what}</div></div></section>
 <section class="line" id="shots"><div class="wrap"><div class="sec-head"><h2>{e(s['shots_h'])}</h2></div>
 <div class="shots">{shots}</div><p class="note center">{e(s['shots_note'])}</p></div></section>
+<section class="line" id="privacy"><div class="wrap two"><h2>{e(s['privacy_h'])}</h2>
+<div><ul class="plain">{priv}</ul><p class="note"><a class="text-link" href="{url(t, 'split_privacy')}">{e(s['privacy_more'])}{ARROW}</a></p></div></div></section>
 <section class="line" id="env"><div class="wrap two"><h2>{e(s['env_h'])}</h2><dl class="info">{env}</dl></div></section>
 <section class="line"><div class="wrap two"><h2>{e(s['more_h'])}</h2>
 <div class="list"><a href="{url(t, 'split_notice')}"><span>{e(a['notice'])}</span>{ARROW}</a><a href="{url(t, 'split_privacy')}"><span>{e(a['privacy'])}</span>{ARROW}</a><a href="{url(t, 'support')}"><span>{e(a['contact'])}</span>{ARROW}</a></div></div></section>

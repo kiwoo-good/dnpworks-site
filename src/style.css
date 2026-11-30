@@ -197,6 +197,8 @@ dl.info dt, dl.info dd { margin: 0; padding: 16px 0; border-bottom: 1px solid va
 dl.info dt { font-weight: 600; padding-right: 32px; }
 dl.info dd { color: var(--sub); }
 dl.info a { color: var(--ink); border-bottom: 1px solid var(--ink); }
+ul.plain { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+ul.plain li { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .note { color: var(--sub); font-size: 15px; margin-top: 18px; }
 .mail { display: inline-block; font-size: clamp(24px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em; border-bottom: 3px solid var(--brand); padding-bottom: 2px; }
 .faq { border-top: 1px solid var(--ink); }
