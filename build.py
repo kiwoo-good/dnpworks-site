@@ -28,7 +28,7 @@ POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md
 # 방침은 앱마다 한 장. 시행일은 방침마다 따로 둔다 — 한 방침을 고쳐 다시 만들 때 다른 방침의 날짜가 바뀌면 안 된다.
 #   (주소 열쇠, 초안 파일, 시행일)
 POLICIES = [("privacy", POLICY_MD, "2026-11-20"),
-            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-11-23")]
+            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-11-30")]
 
 sys.path.insert(0, str(SRC))
 from content import CO, DOMAIN, EMAIL, T   # noqa: E402
@@ -36,9 +36,12 @@ from content import CO, DOMAIN, EMAIL, T   # noqa: E402
 e = html.escape
 MAILTO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PATHS = {"home": "/", "about": "/about/", "services": "/services/", "home_tidy": "/services/home-tidy/",
-         "split": "/services/split/", "support": "/support/",
-         "ht_notice": "/home-tidy/notice/", "split_notice": "/split/notice/",
-         "privacy": "/home-tidy/privacy/", "split_privacy": "/split/privacy/"}
+         "split": "/services/inrunning/", "support": "/support/",
+         "ht_notice": "/home-tidy/notice/", "split_notice": "/inrunning/notice/",
+         "privacy": "/home-tidy/privacy/", "split_privacy": "/inrunning/privacy/"}
+# 러닝 앱 이름이 Split → 인러닝(InRunning)으로 바뀌었다 (2026-11-30). 옛 주소는 새 주소로 넘겨 준다 — 가민 신청서와
+# 지인 시험판이 옛 방침 주소(/split/privacy/, /en/split/privacy/)를 가리킨다. 코드 안 열쇠 이름(split)은 그대로 둔다.
+MOVED = {"/services/split/": "split", "/split/notice/": "split_notice", "/split/privacy/": "split_privacy"}
 # 페이지가 속한 큰 메뉴 (머리말에서 밑줄을 긋는 자리)와 앱별 색 (body 의 class — style.css 의 body.app-*)
 NAV_OF = {"home_tidy": "services", "split": "services", "ht_notice": "support", "split_notice": "support"}
 TONE_OF = {"home_tidy": "app-ht", "ht_notice": "app-ht", "split": "app-split", "split_notice": "app-split"}
@@ -165,7 +168,7 @@ def home(t):
 </a>
 <a class="hero-main split" href="{url(t, 'split')}">
 <div class="hero-copy"><span class="cat">{e(m['hero2_cat'])}</span><h1>{m['hero2_h']}</h1><span class="more">{e(m['hero_more'])}{ARROW}</span></div>
-{shot('split-room', m['hero2_alt'])}
+{shot('inrunning-room', m['hero2_alt'])}
 </a>
 <div class="dots">{"".join(f'<button type="button" aria-label="{e(x)}"{" class=on" if i == 0 else ""}></button>' for i, x in enumerate(m['hero_dots']))}</div>
 </div>
@@ -249,10 +252,10 @@ def home_tidy(t):
 def shot(name, alt):
     """휴대전화 틀에 넣은 앱 화면 (src/img/<name>.jpg)."""
     # 스플릿의 내 방 화면은 러닝머신 위 캐릭터가 뛴다. 그림 코드를 싣지 않고 앱 화면에서 뽑은 그림 두 장을 쓴다:
-    # split-room.png (방 한 장, 400×325) 위에 split-run.png (달리는 여덟 장면, 60×105 씩)를 방의 144,167 자리에 얹는다.
+    # inrunning-room.png (방 한 장, 400×325) 위에 inrunning-run.png (달리는 여덟 장면, 60×105 씩)를 방의 144,167 자리에 얹는다.
     # 그림은 training-core 의 design/char-draft/themes.html '기록의 방'에서 뽑은 것 (고급 러닝머신 · 진열장, 2026-11-24).
     # 자리는 화면 사진 안에서 방이 놓인 곳 (390×720 가운데 18,86 에서 354×288) — style.css 의 .shot .room.
-    run = '<span class="room" aria-hidden="true"><i></i></span>' if name == "split-room" else ""
+    run = '<span class="room" aria-hidden="true"><i></i></span>' if name == "inrunning-room" else ""
     return f'<span class="shot"><img src="/img/{name}.jpg" alt="{e(alt)}" loading="lazy">{run}</span>'
 
 
@@ -279,12 +282,12 @@ def split(t):
     s = t["split"]
     what = "".join(f'<div><span class="n">0{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(s["what"], 1))
     env = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in s["env"])
-    shots = "".join(shot(n, a) for n, a in zip(("split-room", "split-today", "split-journey"), s["shots_alt"]))
+    shots = "".join(shot(n, a) for n, a in zip(("inrunning-room", "inrunning-today", "inrunning-journey"), s["shots_alt"]))
     a = t["app_menu"]
     body = f"""<main>
 <div class="sub-head feature"><div class="wrap">
-<div><p class="crumb">{e(t['nav']['services'])} · {e(s['state'])}</p><p class="pixel" aria-hidden="true">SPLIT</p><h1>{e(s['h1'])}</h1><p class="lead">{e(s['lead'])}</p></div>
-{shot('split-room', s['shots_alt'][0])}
+<div><p class="crumb">{e(t['nav']['services'])} · {e(s['state'])}</p><p class="pixel" aria-hidden="true">INRUNNING</p><h1>{e(s['h1'])}</h1><p class="lead">{e(s['lead'])}</p></div>
+{shot('inrunning-room', s['shots_alt'][0])}
 </div></div>
 {app_menu(t, s['menu'], 'split_notice', 'split_privacy')}
 <section id="what"><div class="wrap two"><h2>{e(s['what_h'])}</h2><div class="values stack">{what}</div></div></section>
@@ -391,6 +394,14 @@ def policy(t, md, effective, key="privacy"):
     return page(t, key, title, desc, main)
 
 
+def moved(to):
+    """옛 주소에 두는 넘겨주기 페이지 (GitHub Pages 는 서버 넘겨주기를 못 한다)."""
+    return (f'<!doctype html><html><head><meta charset="utf-8"><title>{e(to)}</title>'
+            f'<link rel="canonical" href="https://{DOMAIN}{to}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"></head>'
+            f'<body><a href="{to}">{e(to)}</a></body></html>')
+
+
 def write(rel, text):
     p = OUT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -417,6 +428,9 @@ def main():
         shutil.copytree(SRC / "img", OUT / "img")
     if (SRC / "logo.svg").exists():
         shutil.copy(SRC / "logo.svg", OUT / "logo.svg")
+    # 예전 방침 사본 — 방침을 고쳐도 옛 판을 그 날짜 주소에 남긴다 (예: /split/privacy/2026-11-23/). 손대지 않고 그대로 싣는다.
+    if (SRC / "archive").is_dir():
+        shutil.copytree(SRC / "archive", OUT, dirs_exist_ok=True)
     write("favicon.svg", FAVICON)
     write("CNAME", DOMAIN + "\n")
     write(".nojekyll", "")
@@ -430,7 +444,11 @@ def main():
             write(url(t, key).lstrip("/") + "index.html", policy(t, pol[lang], effective, key))
             urls.append(url(t, key))
     write("home-tidy/notices.json", notices_json("ht"))
-    write("split/notices.json", notices_json("split"))
+    write("inrunning/notices.json", notices_json("split"))
+    for lang, t in T.items():                # 옛 주소 → 새 주소
+        for old, key in MOVED.items():
+            write((("" if lang == "ko" else "en") + old).lstrip("/") + "index.html", moved(url(t, key)))
+    write("split/notices.json", notices_json("split"))      # 옛 주소에서 읽던 것이 있으면 그대로
     ko = T["ko"]
     write("404.html", page(ko, "home", "페이지를 찾을 수 없습니다", "",
                            f'<main>{sub_head(ko, "404", "페이지를 찾을 수 없습니다")}<section><div class="wrap">'
