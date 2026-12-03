@@ -28,7 +28,9 @@ POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md
 # 방침은 앱마다 한 장. 시행일은 방침마다 따로 둔다 — 한 방침을 고쳐 다시 만들 때 다른 방침의 날짜가 바뀌면 안 된다.
 #   (주소 열쇠, 초안 파일, 시행일)
 POLICIES = [("privacy", POLICY_MD, "2026-11-20"),
-            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-11-30")]
+            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-12-03"),
+            # 이용약관 (2026-12-03 첫 게시). 영문판이 아직 없어 영어 주소에도 한국어 본문을 싣는다 — 번역이 붙으면 '---' 아래에 둔다
+            ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03")]
 
 sys.path.insert(0, str(SRC))
 from content import CO, DOMAIN, EMAIL, T   # noqa: E402
@@ -38,10 +40,12 @@ MAILTO = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 PATHS = {"home": "/", "about": "/about/", "services": "/services/", "home_tidy": "/services/home-tidy/",
          "split": "/services/inrunning/", "support": "/support/",
          "ht_notice": "/home-tidy/notice/", "split_notice": "/inrunning/notice/",
-         "privacy": "/home-tidy/privacy/", "split_privacy": "/inrunning/privacy/"}
+         "privacy": "/home-tidy/privacy/", "split_privacy": "/inrunning/privacy/",
+         "split_terms": "/inrunning/terms/"}
 # 러닝 앱 이름이 Split → 인러닝(InRunning)으로 바뀌었다 (2026-11-30). 옛 주소는 새 주소로 넘겨 준다 — 가민 신청서와
 # 지인 시험판이 옛 방침 주소(/split/privacy/, /en/split/privacy/)를 가리킨다. 코드 안 열쇠 이름(split)은 그대로 둔다.
-MOVED = {"/services/split/": "split", "/split/notice/": "split_notice", "/split/privacy/": "split_privacy"}
+# /inrunning/ 은 스토어에 적은 지원 주소 (docs/store-listing.md) — 앱 소개 페이지로 넘겨 준다 (2026-12-03)
+MOVED = {"/inrunning/": "split", "/services/split/": "split", "/split/notice/": "split_notice", "/split/privacy/": "split_privacy"}
 # 페이지가 속한 큰 메뉴 (머리말에서 밑줄을 긋는 자리)와 앱별 색 (body 의 class — style.css 의 body.app-*)
 NAV_OF = {"home_tidy": "services", "split": "services", "ht_notice": "support", "split_notice": "support"}
 TONE_OF = {"home_tidy": "app-ht", "ht_notice": "app-ht", "split": "app-split", "split_notice": "app-split"}
@@ -299,7 +303,7 @@ def split(t):
 <div><ul class="plain">{priv}</ul><p class="note"><a class="text-link" href="{url(t, 'split_privacy')}">{e(s['privacy_more'])}{ARROW}</a></p></div></div></section>
 <section class="line" id="env"><div class="wrap two"><h2>{e(s['env_h'])}</h2><dl class="info">{env}</dl></div></section>
 <section class="line"><div class="wrap two"><h2>{e(s['more_h'])}</h2>
-<div class="list"><a href="{url(t, 'split_notice')}"><span>{e(a['notice'])}</span>{ARROW}</a><a href="{url(t, 'split_privacy')}"><span>{e(a['privacy'])}</span>{ARROW}</a><a href="{url(t, 'support')}"><span>{e(a['contact'])}</span>{ARROW}</a></div></div></section>
+<div class="list"><a href="{url(t, 'split_notice')}"><span>{e(a['notice'])}</span>{ARROW}</a><a href="{url(t, 'split_privacy')}"><span>{e(a['privacy'])}</span>{ARROW}</a><a href="{url(t, 'split_terms')}"><span>{e(a['terms'])}</span>{ARROW}</a><a href="{url(t, 'support')}"><span>{e(a['contact'])}</span>{ARROW}</a></div></div></section>
 </main>"""
     return page(t, "split", s["h1"], s["desc"], body)
 
@@ -339,7 +343,7 @@ def support(t):
 <section class="line"><div class="wrap two"><h2>{e(s['notice_h'])}</h2>
 <div class="list"><a href="{url(t, 'ht_notice')}"><span>{e(s['notice_item'].format(app=t['apps']['ht']))}</span>{ARROW}</a><a href="{url(t, 'split_notice')}"><span>{e(s['notice_item'].format(app=t['apps']['split']))}</span>{ARROW}</a></div></div></section>
 <section class="line"><div class="wrap two"><h2>{e(s['pol_h'])}</h2>
-<div class="list"><a href="{url(t, 'privacy')}"><span>{e(s['pol_item'])}</span>{ARROW}</a><a href="{url(t, 'split_privacy')}"><span>{e(s['pol_item_split'])}</span>{ARROW}</a></div></div></section>
+<div class="list"><a href="{url(t, 'privacy')}"><span>{e(s['pol_item'])}</span>{ARROW}</a><a href="{url(t, 'split_privacy')}"><span>{e(s['pol_item_split'])}</span>{ARROW}</a><a href="{url(t, 'split_terms')}"><span>{e(s['pol_item_terms'])}</span>{ARROW}</a></div></div></section>
 </main>"""
     return page(t, "support", s["h1"], s["lead"], body)
 
@@ -421,7 +425,9 @@ def main():
     pols = []
     for key, path, eff in POLICIES:
         md = Path(path).read_text(encoding="utf-8")
-        pols.append((key, dict(zip(("ko", "en"), re.split(r"\n---\n", md, maxsplit=1))),
+        parts = dict(zip(("ko", "en"), re.split(r"\n---\n", md, maxsplit=1)))
+        parts.setdefault("en", parts["ko"])              # 영문판이 없는 문서 (약관)
+        pols.append((key, parts,
                      datetime.date.fromisoformat(dates.get(key, eff))))
 
     if OUT.exists():

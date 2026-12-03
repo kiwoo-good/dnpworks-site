@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2026-12-03-1",
+   "date": "2026-12-03",
+   "title": {
+    "ko": "이용약관을 게시하고 개인정보처리방침을 고쳤습니다",
+    "en": "Terms of service published and privacy policy updated"
+   },
+   "body": {
+    "ko": "인러닝 이용약관을 새로 게시했습니다. 개인정보처리방침에는 가민 연결 확정, 코로스 연결, 광고 제거 확인에 관한 내용을 더했습니다. 이전 방침은 방침 끝의 변경 이력에서 볼 수 있습니다.",
+    "en": "We published the InRunning terms of service and updated the privacy policy with the Garmin connection, the COROS connection and the ad-free check. Earlier versions are listed in the change history at the end of the policy."
+   }
+  },
+  {
    "id": "2026-11-30-1",
    "date": "2026-11-30",
    "title": {
