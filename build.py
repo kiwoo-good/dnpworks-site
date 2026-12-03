@@ -30,7 +30,9 @@ POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md
 POLICIES = [("privacy", POLICY_MD, "2026-11-20"),
             ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-12-03"),
             # 이용약관 (2026-12-03 첫 게시). 영문판이 아직 없어 영어 주소에도 한국어 본문을 싣는다 — 번역이 붙으면 '---' 아래에 둔다
-            ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03")]
+            ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03"),
+            # 계정 · 데이터 삭제 안내 (2026-12-03) — 구글 플레이 데이터 보안의 '계정 삭제 URL'. 영문판은 '---' 아래
+            ("split_delete", Path.home() / "dev" / "training-core" / "docs" / "DELETE_ACCOUNT.md", "2026-12-03")]
 
 sys.path.insert(0, str(SRC))
 from content import CO, DOMAIN, EMAIL, T   # noqa: E402
@@ -41,7 +43,7 @@ PATHS = {"home": "/", "about": "/about/", "services": "/services/", "home_tidy":
          "split": "/services/inrunning/", "support": "/support/",
          "ht_notice": "/home-tidy/notice/", "split_notice": "/inrunning/notice/",
          "privacy": "/home-tidy/privacy/", "split_privacy": "/inrunning/privacy/",
-         "split_terms": "/inrunning/terms/"}
+         "split_terms": "/inrunning/terms/", "split_delete": "/inrunning/delete-account/"}
 # 러닝 앱 이름이 Split → 인러닝(InRunning)으로 바뀌었다 (2026-11-30). 옛 주소는 새 주소로 넘겨 준다 — 가민 신청서와
 # 지인 시험판이 옛 방침 주소(/split/privacy/, /en/split/privacy/)를 가리킨다. 코드 안 열쇠 이름(split)은 그대로 둔다.
 # /inrunning/ 은 스토어에 적은 지원 주소 (docs/store-listing.md) — 앱 소개 페이지로 넘겨 준다 (2026-12-03)
