@@ -465,6 +465,8 @@ def main():
     write("404.html", page(ko, "home", "페이지를 찾을 수 없습니다", "",
                            f'<main>{sub_head(ko, "404", "페이지를 찾을 수 없습니다")}<section><div class="wrap">'
                            f'<a class="text-link" href="/">처음으로 · Home{ARROW}</a></div></section></main>'))
+    # 애드몹 광고 인증 — 콘솔 앱 → app-ads.txt 설정 방법이 준 줄 그대로 (2026-12-07). 스토어의 개발자 웹사이트가 이 도메인이어야 한다
+    write("app-ads.txt", "google.com, pub-4714196361292529, DIRECT, f08c47fec0942fa0\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>https://{DOMAIN}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
