@@ -28,7 +28,7 @@ POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md
 # 방침은 앱마다 한 장. 시행일은 방침마다 따로 둔다 — 한 방침을 고쳐 다시 만들 때 다른 방침의 날짜가 바뀌면 안 된다.
 #   (주소 열쇠, 초안 파일, 시행일)
 POLICIES = [("privacy", POLICY_MD, "2026-11-20"),
-            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-12-03"),
+            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-12-08"),
             # 이용약관 (2026-12-03 첫 게시). 영문판이 아직 없어 영어 주소에도 한국어 본문을 싣는다 — 번역이 붙으면 '---' 아래에 둔다
             ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03"),
             # 계정 · 데이터 삭제 안내 (2026-12-03) — 구글 플레이 데이터 보안의 '계정 삭제 URL'. 영문판은 '---' 아래
@@ -457,6 +457,9 @@ def main():
             urls.append(url(t, key))
     write("home-tidy/notices.json", notices_json("ht"))
     write("inrunning/notices.json", notices_json("split"))
+    # 앱이 하루 한 번 받아 가는 대회 목록 (2026-12-08). training-core 의 scripts/publish_races.py 가 src/races.json 을 만든다
+    if (SRC / "races.json").exists():
+        write("inrunning/races.json", (SRC / "races.json").read_text(encoding="utf-8"))
     for lang, t in T.items():                # 옛 주소 → 새 주소
         for old, key in MOVED.items():
             write((("" if lang == "ko" else "en") + old).lstrip("/") + "index.html", moved(url(t, key)))

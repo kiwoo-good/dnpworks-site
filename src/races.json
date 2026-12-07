@@ -1,0 +1,314 @@
+{
+ "format": 1,
+ "checked": "2026-11-20",
+ "races": [
+  {
+   "id": "season-end-2026",
+   "name": "2026 시즌마감마라톤대회",
+   "date": "2026-12-13",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "인천",
+   "url": "https://42195race.com/index.php",
+   "confirmed": true
+  },
+  {
+   "id": "jinju-marathon-2026",
+   "name": "제36회 진주마라톤대회",
+   "date": "2026-12-13",
+   "distances": [
+    42195,
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "진주",
+   "url": "https://www.jinma.co.kr/ko/index.html",
+   "reg_open": "2026-09-14",
+   "confirmed": true
+  },
+  {
+   "id": "bamseom-2026",
+   "name": "제5회 밤섬 마라톤",
+   "date": "2026-12-13",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "서울",
+   "url": "https://bamseom.com/",
+   "reg_close": "2026-12-06",
+   "confirmed": true
+  },
+  {
+   "id": "kma-newyear-2027",
+   "name": "2027 전마협 새해 동계 마라톤대회",
+   "date": "2027-01-10",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "금산",
+   "url": "https://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
+   "confirmed": true
+  },
+  {
+   "id": "cheongju-musimcheon-2027-sat",
+   "name": "2027 전마협 청주 무심천 투데이 마라톤대회 (토)",
+   "date": "2027-02-20",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "청주",
+   "url": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617",
+   "confirmed": true
+  },
+  {
+   "id": "miryang-arirang-2027",
+   "name": "2027 제23회 밀양아리랑마라톤대회",
+   "date": "2027-02-20",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "밀양",
+   "url": "https://www.miryangmarathon.com/info/summary.php",
+   "reg_open": "2026-11-02",
+   "confirmed": true
+  },
+  {
+   "id": "cheongju-musimcheon-2027-sun",
+   "name": "2027 전마협 청주 무심천 투데이 마라톤대회 (일)",
+   "date": "2027-02-21",
+   "distances": [
+    42195,
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "청주",
+   "url": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15",
+   "confirmed": true
+  },
+  {
+   "id": "winter-intl-2027",
+   "name": "희망드림 제24회 동계 국제마라톤대회",
+   "date": "2027-02-27",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "서울",
+   "url": "https://dkrun.co.kr/",
+   "reg_open": "2026-11-23",
+   "confirmed": true
+  },
+  {
+   "id": "suwon-half-2027",
+   "name": "2027 경기수원국제하프마라톤대회",
+   "date": "2027-02-28",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "수원",
+   "url": "https://ggimarathon.com/ggimarathon/",
+   "reg_open": "2026-11-20",
+   "confirmed": true
+  },
+  {
+   "id": "daegu-marathon-2027-10k",
+   "name": "2027 대구마라톤",
+   "date": "2027-02-28",
+   "distances": [
+    10000
+   ],
+   "city": "대구",
+   "url": "https://daegumarathon.daegu.go.kr/",
+   "reg_open": "2026-11-30",
+   "reg_close": "2026-12-01",
+   "confirmed": true
+  },
+  {
+   "id": "daegu-marathon-2027-full",
+   "name": "2027 대구마라톤",
+   "date": "2027-02-28",
+   "distances": [
+    42195
+   ],
+   "city": "대구",
+   "url": "https://daegumarathon.daegu.go.kr/",
+   "reg_open": "2026-11-23",
+   "reg_close": "2026-11-24",
+   "confirmed": true
+  },
+  {
+   "id": "mtn-samiljeol-2027",
+   "name": "2027 머니투데이방송 3·1절 마라톤대회",
+   "date": "2027-03-01",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "서울",
+   "url": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
+   "confirmed": true
+  },
+  {
+   "id": "bucheon-10k-2027",
+   "name": "2027 부천국제 10km 로드레이스",
+   "date": "2027-03-07",
+   "distances": [
+    10000
+   ],
+   "city": "부천",
+   "url": "https://bskrun.co.kr/",
+   "reg_close": "2027-01-06",
+   "confirmed": true
+  },
+  {
+   "id": "geumsan-insam-2027",
+   "name": "2027 금산 인삼 웰빙 마라톤대회",
+   "date": "2027-03-13",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "금산",
+   "url": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
+   "confirmed": true
+  },
+  {
+   "id": "busan-dadaepo-2027",
+   "name": "2027 부산 다대포 마라톤 대회",
+   "date": "2027-03-14",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "부산",
+   "url": "https://dadaeporun.kr/sub02/sub01_01.php",
+   "reg_open": "2026-11-17",
+   "reg_close": "2026-12-04",
+   "confirmed": true
+  },
+  {
+   "id": "seoul-marathon-2027",
+   "name": "2027 서울마라톤 겸 제97회 동아마라톤",
+   "date": "2027-03-21",
+   "distances": [
+    42195
+   ],
+   "city": "서울",
+   "url": "https://www.seoul-marathon.com/",
+   "confirmed": true
+  },
+  {
+   "id": "hapcheon-cherry-2027-10k-5k",
+   "name": "제26회 합천벚꽃마라톤대회",
+   "date": "2027-03-28",
+   "distances": [
+    10000,
+    5000
+   ],
+   "city": "합천",
+   "url": "https://www.hcmrt.or.kr/ko/index.html",
+   "reg_open": "2026-12-02",
+   "confirmed": true
+  },
+  {
+   "id": "hapcheon-cherry-2027-full-half",
+   "name": "제26회 합천벚꽃마라톤대회",
+   "date": "2027-03-28",
+   "distances": [
+    42195,
+    21097.5
+   ],
+   "city": "합천",
+   "url": "https://www.hcmrt.or.kr/ko/index.html",
+   "reg_open": "2026-12-01",
+   "confirmed": true
+  },
+  {
+   "id": "yeonggwang-gwangpung-2027",
+   "name": "제3회 영광 광풍 마라톤대회",
+   "date": "2027-03-28",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "영광",
+   "url": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
+   "confirmed": true
+  },
+  {
+   "id": "yangcheon-2027",
+   "name": "제16회 양천마라톤대회",
+   "date": "2027-04-10",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "서울",
+   "url": "https://ycrun.com/",
+   "reg_open": "2027-01-05",
+   "confirmed": true
+  },
+  {
+   "id": "incheon-k-marathon-2027",
+   "name": "2027 인천 K-마라톤대회",
+   "date": "2027-04-11",
+   "distances": [
+    42195,
+    10000,
+    5000
+   ],
+   "city": "인천",
+   "url": "https://k-player.or.kr/incheon2027",
+   "confirmed": true
+  },
+  {
+   "id": "gijang-bada-2027",
+   "name": "제9회 오션뷰 기장바다마라톤",
+   "date": "2027-04-18",
+   "distances": [
+    21097.5,
+    10000
+   ],
+   "city": "부산",
+   "url": "https://www.badarun.co.kr/ko/index.html",
+   "reg_open": "2026-11-01",
+   "confirmed": true
+  },
+  {
+   "id": "soaam-seoul-citizen-2027",
+   "name": "소아암환우돕기 제24회 서울시민 마라톤대회",
+   "date": "2027-05-16",
+   "distances": [
+    21097.5,
+    10000,
+    5000
+   ],
+   "city": "서울",
+   "url": "https://soaam.runningdr.co.kr/",
+   "reg_open": "2027-01-18",
+   "reg_close": "2027-03-30",
+   "confirmed": true
+  }
+ ]
+}
