@@ -27,7 +27,7 @@ OUT = ROOT / "docs"
 POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md"
 # 방침은 앱마다 한 장. 시행일은 방침마다 따로 둔다 — 한 방침을 고쳐 다시 만들 때 다른 방침의 날짜가 바뀌면 안 된다.
 #   (주소 열쇠, 초안 파일, 시행일)
-POLICIES = [("privacy", POLICY_MD, "2026-11-20"),
+POLICIES = [("privacy", POLICY_MD, "2026-12-13"),
             ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2026-12-08"),
             # 이용약관 (2026-12-03 첫 게시). 영문판이 아직 없어 영어 주소에도 한국어 본문을 싣는다 — 번역이 붙으면 '---' 아래에 둔다
             ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03"),
@@ -394,7 +394,7 @@ def policy(t, md, effective, key="privacy"):
     title, body = md_to_html(md)
     title = re.sub(r"\s*\((초안[^)]*|English)\)\s*$", "", title)
     d = effective
-    eff = f"{d.year}년 {d.month}월 {d.day}일" if t["lang"] == "ko" else d.strftime("%B %-d, %Y")
+    eff = f"{d.year}년 {d.month}월 {d.day}일" if t["lang"] == "ko" else f"{d:%B} {d.day}, {d.year}"
     p = t["policy"]
     contact = (f'<dl class="info"><dt>{p["operator"]}</dt><dd>{e(CO[t["lang"]])}</dd>'
                f'<dt>{p["email"]}</dt><dd>{MAILTO}</dd><dt>{p["effective"]}</dt><dd>{eff}</dd></dl>')
@@ -415,7 +415,7 @@ def moved(to):
 def write(rel, text):
     p = OUT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    p.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main():

@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2026-12-13-1",
+   "date": "2026-12-13",
+   "title": {
+    "ko": "개인정보처리방침을 출시판으로 고쳤습니다",
+    "en": "Privacy policy updated for the launch version"
+   },
+   "body": {
+    "ko": "출시할 홈 정리에는 앱 화면 안에 광고가 있고, 한 번 구매로 광고를 없앨 수 있습니다. 이에 맞춰 광고와 결제에서 처리하는 정보, 보관과 파기, 개인정보 보호책임자를 더했습니다. 홈 화면에서 읽은 정보는 지금처럼 휴대전화 밖으로 보내지 않습니다.",
+    "en": "The launch version of Home Tidy shows ads inside the app, and a one-time purchase removes them. The policy now covers what ads and billing process, retention and deletion, and our privacy officer. What the app reads from your home screen still never leaves your phone."
+   }
+  },
+  {
    "id": "2026-11-20-1",
    "date": "2026-11-20",
    "title": {
