@@ -167,14 +167,14 @@ def home(t):
     body = f"""<main>
 <div class="wrap">
 <div class="hero">
-<div class="hero-rot" id="rot">
-<a class="hero-main on" href="{url(t, 'home_tidy')}">
-<div class="hero-copy"><span class="cat">{e(m['hero_cat'])}</span><h1>{m['hero_h']}</h1><span class="more">{e(m['hero_more'])}{ARROW}</span></div>
-{phone(t)}
-</a>
-<a class="hero-main split" href="{url(t, 'split')}">
+<div class="hero-rot light" id="rot">
+<a class="hero-main split on" href="{url(t, 'split')}">
 <div class="hero-copy"><span class="cat">{e(m['hero2_cat'])}</span><h1>{m['hero2_h']}</h1><span class="more">{e(m['hero_more'])}{ARROW}</span></div>
 {shot('inrunning-room', m['hero2_alt'])}
+</a>
+<a class="hero-main" href="{url(t, 'home_tidy')}">
+<div class="hero-copy"><span class="cat">{e(m['hero_cat'])}</span><h1>{m['hero_h']}</h1><span class="more">{e(m['hero_more'])}{ARROW}</span></div>
+{phone(t)}
 </a>
 <div class="dots">{"".join(f'<button type="button" aria-label="{e(x)}"{" class=on" if i == 0 else ""}></button>' for i, x in enumerate(m['hero_dots']))}</div>
 </div>
@@ -292,9 +292,11 @@ def split(t):
     shots = "".join(shot(f"inrunning-{n}", a) for n, a in zip(names, s["shots_alt"]))
     priv = "".join(f"<li>{e(x)}</li>" for x in s["privacy"])
     a = t["app_menu"]
+    # 스토어 버튼 (인러닝 출시 2026-12-13 iOS · 12-14 안드로이드)
+    stores = '<p class="stores">' + "".join(f'<a class="store" href="{e(u)}" rel="noopener">{e(x)}</a>' for x, u in s["stores"]) + "</p>"
     body = f"""<main>
 <div class="sub-head feature"><div class="wrap">
-<div><p class="crumb">{e(t['nav']['services'])} · {e(s['state'])}</p><p class="pixel" aria-hidden="true">INRUNNING</p><h1>{e(s['h1'])}</h1><p class="lead">{e(s['lead'])}</p></div>
+<div><p class="crumb">{e(t['nav']['services'])} · {e(s['state'])}</p><p class="pixel" aria-hidden="true">INRUNNING</p><h1>{e(s['h1'])}</h1><p class="lead">{e(s['lead'])}</p>{stores}</div>
 {shot('inrunning-room', s['shots_alt'][0])}
 </div></div>
 {app_menu(t, s['menu'], 'split_notice', 'split_privacy')}
