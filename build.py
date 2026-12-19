@@ -10,6 +10,7 @@
 개인정보처리방침 본문은 손으로 옮겨 적지 않고 홈 정리 저장소의 초안
 (~/dev/home-tidy/mvp/PRIVACY_POLICY_draft.md)에서 읽어 온다 — 방침을 고칠 땐
 그 파일을 고치고 이 스크립트를 다시 돌린다. 운영자·이메일·시행일만 여기서 채운다.
+초안이 없는 컴퓨터(윈도우 등)에서 돌리면 방침 페이지는 지금 docs/ 에 있는 그대로 두고 경고만 낸다.
 
 결과물은 docs/ (GitHub Pages 가 그대로 올리는 폴더). 표준 라이브러리만 쓴다.
 """
@@ -428,7 +429,19 @@ def main():
     a = ap.parse_args()
     dates = dict(x.split("=", 1) for x in a.effective)
     pols = []
+    kept = {}        # 초안이 없는 방침: 지금 docs 에 있는 페이지를 그대로 둔다 (주소 → 내용)
     for key, path, eff in POLICIES:
+        if not Path(path).exists():
+            # 초안은 맥에만 있다. 다른 컴퓨터에서 만들 때 방침 페이지가 사라지거나 바뀌면 안 된다
+            print(f"경고: 방침 초안이 없어 지금 페이지를 그대로 둡니다: {key} ({path})", file=sys.stderr)
+            for t in T.values():
+                p = OUT / (url(t, key).lstrip("/") + "index.html")
+                if p.exists():
+                    kept[url(t, key)] = p.read_bytes()
+                else:
+                    print(f"경고: {p.relative_to(ROOT)} 도 없어 이 방침 페이지는 빠집니다", file=sys.stderr)
+            pols.append((key, None, None))
+            continue
         md = Path(path).read_text(encoding="utf-8")
         parts = dict(zip(("ko", "en"), re.split(r"\n---\n", md, maxsplit=1)))
         parts.setdefault("en", parts["ko"])              # 영문판이 없는 문서 (약관)
@@ -456,8 +469,16 @@ def main():
             write(url(t, key).lstrip("/") + "index.html", fn(t))
             urls.append(url(t, key))
         for key, pol, effective in pols:
-            write(url(t, key).lstrip("/") + "index.html", policy(t, pol[lang], effective, key))
-            urls.append(url(t, key))
+            u = url(t, key)
+            if pol is None:
+                if u not in kept:
+                    continue
+                p = OUT / (u.lstrip("/") + "index.html")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(kept[u])
+            else:
+                write(u.lstrip("/") + "index.html", policy(t, pol[lang], effective, key))
+            urls.append(u)
     write("home-tidy/notices.json", notices_json("ht"))
     write("inrunning/notices.json", notices_json("split"))
     # 앱이 하루 한 번 받아 가는 대회 목록 (2026-12-08). training-core 의 scripts/publish_races.py 가 src/races.json 을 만든다
