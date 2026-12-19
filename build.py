@@ -238,9 +238,10 @@ def home_tidy(t):
     steps = "".join(f'<div class="step"><b>{i}</b><div><strong>{e(a)}</strong><span>{e(b)}</span></div></div>' for i, (a, b) in enumerate(h["steps"], 1))
     env = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in h["env"])
     perms = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in h["perms"])
+    stores = '<p class="stores">' + "".join(f'<a class="store" href="{e(u)}" rel="noopener">{e(x)}</a>' for x, u in h["stores"]) + "</p>"
     body = f"""<main>
 <div class="sub-head feature"><div class="wrap">
-<div><p class="crumb">{e(t['nav']['services'])} · {e(h['state'])}</p><h1>{e(h['h1'])}</h1><p class="lead">{e(h['lead'])}</p></div>
+<div><p class="crumb">{e(t['nav']['services'])} · {e(h['state'])}</p><h1>{e(h['h1'])}</h1><p class="lead">{e(h['lead'])}</p>{stores}</div>
 {phone(t)}
 </div></div>
 {app_menu(t, h['menu'], 'ht_notice', 'privacy')}
