@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2026-12-17-1",
+   "date": "2026-12-17",
+   "title": {
+    "ko": "홈 정리를 출시했습니다",
+    "en": "Home Tidy is out now"
+   },
+   "body": {
+    "ko": "홈 정리를 Google Play에 출시했습니다. 쓰던 홈 화면은 그대로 두고, 흩어진 아이콘을 폴더와 자주 쓰는 순서로 정리합니다. 정리안을 먼저 보여 주고, 마음에 들지 않으면 한 번에 되돌릴 수 있습니다. Android 13 이상 휴대전화의 삼성 One UI 홈과 픽셀 런처에서 동작하며, 휴대전화 언어가 한국어나 영어일 때 쓸 수 있습니다(픽셀 런처는 일본어, 중국어 간체도 지원). Google Play에서 ‘홈 정리’를 찾거나 홈 정리 소개 페이지의 버튼으로 받을 수 있습니다.",
+    "en": "Home Tidy is now on Google Play. It keeps the home screen you already use and sorts its scattered icons into folders and most-used order. It shows you the plan first, and you can undo everything in one tap. It works with Samsung One UI Home and Pixel Launcher on phones running Android 13 or later, when the phone language is English or Korean (Pixel Launcher also supports Japanese and Simplified Chinese). Search for Home Tidy on Google Play, or use the button on the Home Tidy page."
+   }
+  },
+  {
    "id": "2026-12-13-1",
    "date": "2026-12-13",
    "title": {
