@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2026-12-20-1",
+   "date": "2026-12-20",
+   "title": {
+    "ko": "새해에 AI 코치가 와요",
+    "en": "An AI coach is coming in the new year"
+   },
+   "body": {
+    "ko": "안녕하세요, 인러닝을 만드는 디앤피예요. 이번 달 처음 내놓은 인러닝을 깔고 달려 주셔서 고맙습니다.\n\n새해 첫 업데이트로 AI 코치를 준비하고 있어요. \"오늘 40분밖에 없어요\"처럼 물으면 내 기록을 보고 오늘 훈련을 바꿔 주는 코치예요. 훈련 계획은 지금처럼 무료이고, 코치는 구독으로 나옵니다. 1월 초 출시가 목표예요.\n\n이에 맞춰 개인정보처리방침을 고쳤습니다(2027년 1월 1일 시행). 코치에게 물을 때만 기록 요약이 Anthropic의 AI(Claude)로 가고, 가민·코로스 기록은 설정에서 뺄 수 있어요. 이름·위치·경로는 보내지 않고, AI 학습에도 쓰지 않습니다. 코치는 만 18세 이상만 쓸 수 있어요. 지금 방침은 방침 끝의 변경 이력에서 볼 수 있어요.\n\n올 한 해 달리느라 고생 많으셨어요. 새해에도 같이 달려요.\n— 디앤피 드림",
+    "en": "Hello, this is D&P, the team behind InRunning. Thank you for installing InRunning, which we released this month, and running with it.\n\nFor our first update of the new year we are preparing an AI coach. Tell it something like \"I only have 40 minutes today\", and it looks at your records and adjusts today's workout. Training plans stay free as they are now, and the coach will come as a subscription. We are aiming to release it in early January.\n\nAlong with it we have updated our privacy policy (effective January 1, 2027). A summary of your records goes to Anthropic's AI (Claude) only when you ask the coach, and you can leave out Garmin and COROS records in Settings. We never send your name, location or routes, and nothing is used to train any AI. The coach is for ages 18 and over. The current policy is listed in the change history at the end of the policy.\n\nThank you for all your running this year. Let's keep running together in the new year.\n— D&P"
+   }
+  },
+  {
    "id": "2026-12-03-1",
    "date": "2026-12-03",
    "title": {
