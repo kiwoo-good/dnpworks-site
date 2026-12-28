@@ -29,9 +29,9 @@ POLICY_MD = Path.home() / "dev" / "home-tidy" / "mvp" / "PRIVACY_POLICY_draft.md
 # 방침은 앱마다 한 장. 시행일은 방침마다 따로 둔다 — 한 방침을 고쳐 다시 만들 때 다른 방침의 날짜가 바뀌면 안 된다.
 #   (주소 열쇠, 초안 파일, 시행일)
 POLICIES = [("privacy", POLICY_MD, "2026-12-13"),
-            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2027-01-01"),
+            ("split_privacy", Path.home() / "dev" / "training-core" / "docs" / "PRIVACY_POLICY.md", "2027-01-06"),
             # 이용약관 (2026-12-03 첫 게시). 영문판이 아직 없어 영어 주소에도 한국어 본문을 싣는다 — 번역이 붙으면 '---' 아래에 둔다
-            ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2026-12-03"),
+            ("split_terms", Path.home() / "dev" / "training-core" / "docs" / "TERMS_OF_SERVICE.md", "2027-01-06"),
             # 계정 · 데이터 삭제 안내 (2026-12-03) — 구글 플레이 데이터 보안의 '계정 삭제 URL'. 영문판은 '---' 아래
             ("split_delete", Path.home() / "dev" / "training-core" / "docs" / "DELETE_ACCOUNT.md", "2026-12-03")]
 

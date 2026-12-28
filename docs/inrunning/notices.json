@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2026-12-29-1",
+   "date": "2026-12-29",
+   "title": {
+    "ko": "1월 6일부터 처리방침과 이용약관이 바뀌어요",
+    "en": "Our privacy policy and terms change on January 6"
+   },
+   "body": {
+    "ko": "새해 업데이트로 준비하는 AI 코치와 시계로 자동 보내기에 맞춰 개인정보처리방침과 이용약관을 고쳤어요. 2027년 1월 6일부터 시행합니다.\n\n처리방침에서 바뀌는 것\n· AI 코치에게 물으면 전체 계획 요약(뛰는 요일, 주간 거리, 남은 훈련 등)도 AI(Anthropic의 Claude)로 가요. 로그인하지 않아도 마찬가지예요. 묻지 않으면 아무것도 보내지 않아요.\n· 서버에는 질문 수 대신 한 주 사용량만 적고 15일 뒤 지워요.\n· 시계로 자동 보내기를 켜면 고른 훈련이 2주치까지 저절로 시계로 가요.\n· 가민·코로스로 보낸 훈련을 고치고 지울 때 쓰는 날짜와 운동 번호, 코로스에서 받은 기록의 번호를 서버에 보관한다는 내용을 적었어요.\n\n이용약관에서 바뀌는 것\n· 구독 '인러닝 플러스'의 내용과 자동 결제, 해지 방법을 적었어요.\n· AI 코치는 만 18세 이상만 쓸 수 있고, 한 주에 쓸 수 있는 양이 정해져 있어요. AI의 답은 틀릴 수 있어요.\n\n훈련 계획은 지금처럼 무료예요. 구독은 원하는 분만 하시면 돼요. 이전 방침과 약관은 각 글 끝의 변경 이력에서 볼 수 있어요.\n— 디앤피 드림",
+    "en": "We have updated our privacy policy and terms of service for the AI coach and automatic sending to your watch, which we are preparing for the new year. The changes take effect on January 6, 2027.\n\nPrivacy policy\n· When you ask the AI coach, a summary of your whole plan (running days, weekly distance, remaining sessions and so on) also goes to the AI (Anthropic's Claude), whether or not you are signed in. If you do not ask, nothing is sent.\n· The server records only the amount used each week instead of the number of questions, and deletes it after 15 days.\n· If you turn on automatic sending, the sessions you chose go to your watch by themselves, up to two weeks ahead.\n· We now describe the dates and workout numbers we keep so that sessions sent to Garmin and COROS can be changed or deleted, and the numbers of records received from COROS.\n\nTerms of service\n· We describe the InRunning Plus subscription, automatic payment and how to cancel.\n· The AI coach is for ages 18 and over and has a weekly usage limit. The AI's answers can be wrong.\n\nTraining plans stay free as they are now, and the subscription is optional. Earlier versions are listed in the change history at the end of each document.\n— D&P"
+   }
+  },
+  {
    "id": "2026-12-25-1",
    "date": "2026-12-25",
    "title": {

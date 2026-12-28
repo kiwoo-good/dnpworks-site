@@ -279,3 +279,6 @@ footer.site { background: var(--gray); margin-top: 40px; padding: 56px 0 40px; f
   .shot .room i { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* 공지 글의 줄바꿈을 그대로 보인다 (2026-12-29) */
+.notices p { white-space: pre-line; }
