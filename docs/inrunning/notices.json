@@ -2,6 +2,18 @@
  "v": 1,
  "items": [
   {
+   "id": "2027-01-01-1",
+   "date": "2027-01-01",
+   "title": {
+    "ko": "1월 8일부터 처리방침에 사진 이야기가 더해져요",
+    "en": "A photo-related addition to our privacy policy on January 8"
+   },
+   "body": {
+    "ko": "다음 업데이트에서 메달과 러닝화 사진의 배경을 떼어 그림으로 만들 수 있게 준비하고 있어요. 이에 맞춰 개인정보처리방침을 고쳤어요. 2027년 1월 8일부터 시행합니다.\n\n· 사진은 지금처럼 휴대전화 밖으로 나가지 않아요.\n· 안드로이드에서는 Google의 기능(ML Kit)으로 배경을 떼요. 이때 기기 모델, 앱 버전, 기기·설치를 구분하는 번호, 작동 기록이 Google로 가요. 사진은 가지 않아요.\n· 아이폰에서는 휴대전화 안의 기능만 써요.\n\n1월 6일부터 바뀌는 내용은 지난 공지 그대로예요. 이전 방침은 방침 끝의 변경 이력에서 볼 수 있어요.\n— 디앤피 드림",
+    "en": "In our next update you will be able to turn photos of your medals and running shoes into images with the background removed. We have updated our privacy policy for this, effective January 8, 2027.\n\n· Your photos still do not leave your phone.\n· On Android, a Google feature (ML Kit) removes the background. Your device model, app version, identifiers for the device or installation, and operation records go to Google. Photos do not.\n· On iPhone, only features built into the phone are used.\n\nThe changes taking effect on January 6 are as described in our previous notice. Earlier versions are listed in the change history at the end of the policy.\n— D&P"
+   }
+  },
+  {
    "id": "2026-12-29-1",
    "date": "2026-12-29",
    "title": {
